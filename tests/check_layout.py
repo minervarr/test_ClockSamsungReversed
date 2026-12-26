@@ -23,10 +23,14 @@ def need(path):
 
 src = Path(sys.argv[1]).resolve()
 rec = src / "reconstruction"
-for rel in ("settings.gradle", "build.gradle", "gradlew", "gradle/wrapper/gradle-wrapper.jar",
+for rel in ("settings.gradle", "build.gradle",
             "app/build.gradle", "app/src/main/AndroidManifest.xml", "app/src/main/cpp/CMakeLists.txt",
-            "app/src/main/cpp/native-lib.cpp", "tools/make_icons.py"):
+            "app/src/main/cpp/native-lib.cpp"):
     need(rec / rel)
+# developer tooling moved to test_ (this repository)
+tst = Path(__file__).resolve().parents[1]
+for rel in ("gradle/gradlew", "gradle/wrapper/gradle-wrapper.jar", "tools/make_icons.py"):
+    need(tst / rel)
 
 java = sorted((rec / "app/src/main/java").rglob("*.java"))
 if len(java) != 10:
@@ -40,7 +44,7 @@ for f in sorted(rec.rglob("*.xml")):
     except ET.ParseError as e:
         errors.append(f"bad xml {f}: {e}")
 
-script = rec / "tools/make_icons.py"
+script = tst / "tools/make_icons.py"
 if script.exists():
     compile(script.read_text(encoding="utf-8"), str(script), "exec")
 
