@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds the reconstruction (assembleDebug, both flavours) in a PRIVATE COPY, so the source repository is
 # never written to. Exit 77 (ctest "Skipped") when there is no Android SDK.
-# usage: gradle_assemble.sh <src-samsung-clock-reversed> <workdir> <android-sdk-dir> <ON|OFF offline>
+# usage: gradle_assemble.sh <src_SamsungClockReversed> <workdir> <android-sdk-dir> <ON|OFF offline>
 set -eu
 src=$1; work=$2; sdk=$3; offline=${4:-OFF}
 if [ ! -d "$sdk/platforms" ]; then

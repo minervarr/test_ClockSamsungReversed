@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Smoke checks for ClockSamsungReversed (the original project had no automated tests).
 
-usage: check_layout.py <src-samsung-clock-reversed> [<doc-samsung-clock-reversed>]
+usage: check_layout.py <src_SamsungClockReversed> [<doc_SamsungClockReversed>]
 
 Checks that the reconstruction sources are all there, that every XML resource is well formed, that the
 helper script compiles and that the three Java/C++ entry points exist. If the documentation repository
